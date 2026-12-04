@@ -334,7 +334,7 @@ dialog#bkq::backdrop{background:rgba(10,14,6,.55)}
   <div class="ctrls">
         <label><span id="t-menu">Menú</span><select id="variant" aria-label="Menú"></select></label>
         <label><span id="t-ppl">Personas</span><select id="people" class="ppl" aria-label="Personas"><option value="2">👥 2</option><option value="3">👥 3</option><option value="4" selected>👥 4</option><option value="5">👥 5</option><option value="6">👥 6</option></select></label>
-        <label class="bkc"><span id="t-bk">Tupper</span><span class="bkw"><select id="bkn" aria-label="Tupper del cole"></select><button class="btn ghost" id="bkadj" hidden>Ajustar</button></span></label>
+        <label class="bkc"><span id="t-bk">Desayuno</span><span class="bkw"><select id="bkn" aria-label="Desayuno del cole"></select><button class="btn ghost" id="bkadj" hidden>Ajustar</button></span></label>
       </div>
 </div>
 <div class="wrap"><div id="inst" class="inst" hidden><span class="inst-ic" aria-hidden="true">📲</span><span id="inst-t"></span><button id="inst-how" class="inst-b"></button><button id="inst-x" class="inst-x" aria-label="Cerrar">×</button></div></div>
@@ -863,17 +863,18 @@ const BKS={
  panleche:['🥖','pan de leche','pa de llet',[['bk_panleche',1]],1],
  magdalena:['🧁','una magdalena','una magdalena',[['bk_magdalena',1]],0]};
 const BKSUB={gluten:{bk_barra:'bk_pansg',bk_molde:'bk_moldesg',bk_galletas:'bk_galletassg'},lltraces:{bk_barra:'bk_pansg',bk_molde:'bk_moldesg',bk_galletas:'bk_galletassg'},lactosa:{bk_queso:'bk_quesosl'}};
-const BKT={es:{sel:'🍎 Tupper',no:'🍎 Sin tupper',kids:n=>'🍎 '+n+(n>1?' chicos':' chico'),lbl:'Desayuno · tupper',chg:'Cambiar',ok:'Listo',fr:'Fruta',sd:'Para acompañar',auto:'(la de la rotación)',
-  sum:n=>'Tuppers del cole · desayuno para '+n+(n>1?' chicos':' chico'),sec:'🍎 Para los tuppers del cole',adj:'Ajustar',line:(n)=>'🍎 Tuppers del cole para '+n+(n>1?' chicos':' chico')+'. ',
+const BKT={es:{sel:'🍎 Desayuno',no:'🍎 Sin desayuno',kids:n=>'🍎 '+n+(n>1?' niños/as':' niño/a'),lbl:'Desayuno del cole',chg:'Cambiar',ok:'Listo',fr:'Fruta',sd:'Para acompañar',auto:'(la de la rotación)',
+  sum:n=>'Desayunos del cole para '+n+(n>1?' niños/as':' niño/a'),sec:'🍎 Para los desayunos del cole',adj:'Ajustar',line:(n)=>'🍎 Desayunos del cole para '+n+(n>1?' niños/as':' niño/a')+'. ',
   qT:'Desayunos para el cole',qI:'Fruta de temporada y algo para comer con la mano, nada líquido. Tres cositas y listo (lo podés cambiar cuando quieras):',
   q1:'Restricciones',q1b:v=>'Salen del menú que elegiste arriba: <b>'+v+'</b>.',q2:'¿Qué fruta NO come? Tocá las que no.',q3h:'¿Es complicado para comer?',q3:'Es de comer poco o le cuesta probar cosas nuevas',q3b:'Solo opciones seguras: plátano, manzana, mandarina, bocadillito, galletas…',save:'Guardar',
   none:'Con estas restricciones no hay opciones: probá con menos frutas tachadas.',pk:(n,p)=>n+' '+p+(n>1?'s':''),u:'u.',barra:n=>n+(n>1?' barras':' barra'),noL:'Nada líquido.'},
- ca:{sel:'🍎 Carmanyola',no:'🍎 Sense carmanyola',kids:n=>'🍎 '+n+(n>1?' nens':' nen'),lbl:'Esmorzar · carmanyola',chg:'Canviar',ok:'Fet',fr:'Fruita',sd:'Per acompanyar',auto:'(la de la rotació)',
-  sum:n=>'Carmanyoles de l’escola · esmorzar per a '+n+(n>1?' nens':' nen'),sec:'🍎 Per a les carmanyoles de l’escola',adj:'Ajustar',line:(n)=>'🍎 Carmanyoles de l’escola per a '+n+(n>1?' nens':' nen')+'. ',
+ ca:{sel:'🍎 Esmorzar',no:'🍎 Sense esmorzar',kids:n=>'🍎 '+n+(n>1?' nens/es':' nen/a'),lbl:'Esmorzar de l’escola',chg:'Canviar',ok:'Fet',fr:'Fruita',sd:'Per acompanyar',auto:'(la de la rotació)',
+  sum:n=>'Esmorzars de l’escola per a '+n+(n>1?' nens/es':' nen/a'),sec:'🍎 Per als esmorzars de l’escola',adj:'Ajustar',line:(n)=>'🍎 Esmorzars de l’escola per a '+n+(n>1?' nens/es':' nen/a')+'. ',
   qT:'Esmorzars per a l’escola',qI:'Fruita de temporada i alguna cosa per menjar amb la mà, res líquid. Tres coses i fet (ho pots canviar quan vulguis):',
   q1:'Restriccions',q1b:v=>'Surten del menú que has triat a dalt: <b>'+v+'</b>.',q2:'Quina fruita NO menja? Toca les que no.',q3h:'És complicat per menjar?',q3:'Menja poc o li costa provar coses noves',q3b:'Només opcions segures: plàtan, poma, mandarina, entrepà petit, galetes…',save:'Desa',
   none:'Amb aquestes restriccions no hi ha opcions: prova amb menys fruites ratllades.',pk:(n,p)=>n+' '+p+(n>1?(p==='paquet'?'s':'s'):''),u:'u.',barra:n=>n+(n>1?' barres':' barra'),noL:'Res líquid.'}};
 const bkT=()=>BKT[st.lang];const bkL=()=>st.lang==='es'?1:2;
+if((st.bk|0)>3)st.bk=3;
 const bkOn=()=>(st.bk|0)>0;
 const bkPref=()=>st.bkq||{no:[],easy:false};
 const bkDay=i=>bkOn()&&has(i)&&!offOf(i);
@@ -901,7 +902,7 @@ const bkKeys=tot=>Object.keys(tot).sort((a,b)=>b.startsWith('bkf_')-a.startsWith
 const BKTIP={bk_barra:['comprala el día o congelala en trozos','compra-la el mateix dia o congela-la a trossos']};
 function bkShopHTML(){const tot=bkShop();const ks=bkKeys(tot);if(!ks.length)return '';return `<h3>${bkT().sec}</h3>`+ks.map(k=>{const on=!!st.done[k];return `<label class="${on?'done':''}"><input type="checkbox" data-k="${k}"${on?' checked':''}><span>${bkNm(k)}${BKTIP[k]?`<span class="tip">💡 ${BKTIP[k][st.lang==='es'?0:1]}</span>`:''}</span><span class="q">${bkQty(k,tot[k])}</span></label>`}).join('')}
 function bkListLines(){const tot=bkShop();const ks=bkKeys(tot);if(!ks.length)return [];return [bkT().sec].concat(ks.map(k=>'☐ '+bkNm(k)+' – '+bkQty(k,tot[k])),[''])}
-function bkCtrl(){const T=bkT();const el=$('bkn');if(!el)return;el.innerHTML=[0,1,2,3,4].map(n=>`<option value="${n}"${(st.bk|0)===n?' selected':''}>${n?T.kids(n):T.no}</option>`).join('');$('t-bk').textContent=T.sel;const a=$('bkadj');a.hidden=!bkOn();a.textContent=T.adj}
+function bkCtrl(){const T=bkT();const el=$('bkn');if(!el)return;el.innerHTML=[0,1,2,3].map(n=>`<option value="${n}"${(st.bk|0)===n?' selected':''}>${n?T.kids(n):T.no}</option>`).join('');$('t-bk').textContent=T.sel;const a=$('bkadj');a.hidden=!bkOn();a.textContent=T.adj}
 function bkAsk(){const T=bkT();const p=bkPref();const L=bkL();const m=DAYS[0].m;const fr=Object.keys(BKF).sort((a,b)=>(BKF[b][3].includes(m))-(BKF[a][3].includes(m)));
  $('bkq-t').textContent=T.qT;
  $('bkq-b').innerHTML=`<p>${T.qI}</p><h3>1. ${T.q1}</h3><p class="bkq-n">${T.q1b(vr()[st.lang==='es'?2:1])} ${T.noL}</p><h3>2. ${T.q2}</h3><div class="bkchips">${fr.map(k=>`<label class="bkchip"><input type="checkbox" name="bkno" value="${k}"${(p.no||[]).includes(k)?' checked':''}><span>${BKF[k][0]} ${BKF[k][L].replace(/ (en gajos|pelado en dados|en dados|a grills|pelat a daus|a daus|sin pepitas|sense llavors)$/,'')}</span></label>`).join('')}</div><h3>3. ${T.q3h}</h3><label class="bkeasy"><input type="checkbox" id="bkeasy"${p.easy?' checked':''}><span><b>${T.q3}</b><small>${T.q3b}</small></span></label><button class="btn big" id="bkq-ok">${T.save}</button>`;
@@ -987,7 +988,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');
  else if(el.id==='help-x'){$('help').close?$('help').close():$('help').removeAttribute('open')}
  else if(el.id==='inst-now'&&bip){bip.prompt();bip.userChoice.finally(()=>{bip=null;renderInst()})}});
 render();
-const APPV='2026-12-04-43';const LOADDAY=iso(new Date());
+const APPV='2026-12-04-44';const LOADDAY=iso(new Date());
 const checkUpdate=()=>{if(iso(new Date())!==LOADDAY){location.reload();return}try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==APPV)location.reload()}).catch(()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 window.addEventListener('pageshow',e=>{if(e.persisted)checkUpdate()});
