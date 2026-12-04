@@ -296,6 +296,30 @@ h1{font-size:40px!important;line-height:1!important}
 .tmo{display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--olive) 10%,var(--bg))!important}
 .tmo label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .tmo input{width:18px;height:18px;accent-color:var(--c);margin:0}
+
+/* desayunos del cole */
+.ctrls .bkc{grid-column:1/-1}
+.bkw{display:flex;gap:8px;align-items:stretch}.bkw select{flex:1}.bkw .btn{flex:none;min-height:0;padding:0 14px}
+.bkw .btn[hidden]{display:none}
+.bkf{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#e8a33d 13%,var(--bg));border:1px dashed color-mix(in srgb,#e8a33d 60%,transparent);font-size:15px;font-weight:600;line-height:1.3}
+.bke{font-size:24px;flex:none}.bkx{flex:1;min-width:0}.bkx small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,#b76e00 85%,var(--ink))}
+.bkb{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.bkp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:-4px}.bkp label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:800;color:var(--soft)}.bkp select{width:100%}
+@media(max-width:600px){.bkp{grid-template-columns:1fr}}
+dialog#bkq{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#bkq::backdrop{background:rgba(10,14,6,.55)}
+#bkq .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 4px 22px}
+#bkq h2{font:900 24px/1.15 Nunito,sans-serif;margin:0}
+#bkq-b{padding:0 22px 22px}#bkq-b>p{color:var(--soft);margin:4px 0 10px}
+#bkq-b h3{font:800 16px/1.2 Nunito,sans-serif;margin:14px 0 6px}.bkq-n{margin:0;font-size:14px;color:var(--soft)}
+.bkchips{display:flex;flex-wrap:wrap;gap:6px}
+.bkchip{display:inline-flex;position:relative}.bkchip input{position:absolute;opacity:0;pointer-events:none}
+.bkchip span{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:700;cursor:pointer}
+.bkchip input:checked+span{text-decoration:line-through;opacity:.55;background:var(--bg)}
+.bkchip input:focus-visible+span{outline:2px solid var(--olive);outline-offset:2px}
+.bkeasy{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:14px;cursor:pointer}
+.bkeasy input{width:20px;height:20px;accent-color:var(--olive);flex:none;margin-top:2px}.bkeasy small{display:block;color:var(--soft);font-weight:600;margin-top:2px}
+#bkq-ok{width:100%;justify-content:center}
 </style>
 </head>
 <body>
@@ -310,6 +334,7 @@ h1{font-size:40px!important;line-height:1!important}
   <div class="ctrls">
         <label><span id="t-menu">Menú</span><select id="variant" aria-label="Menú"></select></label>
         <label><span id="t-ppl">Personas</span><select id="people" class="ppl" aria-label="Personas"><option value="2">👥 2</option><option value="3">👥 3</option><option value="4" selected>👥 4</option><option value="5">👥 5</option><option value="6">👥 6</option></select></label>
+        <label class="bkc"><span id="t-bk">Tupper</span><span class="bkw"><select id="bkn" aria-label="Tupper del cole"></select><button class="btn ghost" id="bkadj" hidden>Ajustar</button></span></label>
       </div>
 </div>
 <div class="wrap"><div id="inst" class="inst" hidden><span class="inst-ic" aria-hidden="true">📲</span><span id="inst-t"></span><button id="inst-how" class="inst-b"></button><button id="inst-x" class="inst-x" aria-label="Cerrar">×</button></div></div>
@@ -335,6 +360,7 @@ h1{font-size:40px!important;line-height:1!important}
     <section id="v-cocinar" hidden></section>
   </div>
 </main>
+<dialog id="bkq" aria-labelledby="bkq-t"><div class="hd"><h2 id="bkq-t"></h2><button id="bkq-x" class="inst-x" aria-label="Cerrar">×</button></div><div id="bkq-b"></div></dialog>
 <dialog id="help" aria-labelledby="help-t"><div class="hd"><h2 id="help-t"></h2><button id="help-x" class="inst-x" aria-label="Cerrar">×</button></div><div id="help-b"></div></dialog>
 <footer>
   <div class="wrap">
@@ -679,7 +705,7 @@ Object.assign(MENU,EXTRA.menu);V.forEach(x=>{const lu=EXTRA.lunch[x[0]];if(lu)Ob
 let built=false;let st={v:'general',p:4,lang:'es',day:0,cday:0,ch:{},done:{},planned:{},showChg:false,tmd:{}};
 try{const s=JSON.parse(localStorage.getItem('cena_v1')||'null');if(s)st=Object.assign(st,s,{day:st.day})}catch(e){}
 const td=WEEKEND?0:DAYS.findIndex(x=>x.iso===iso(NOW));st.day=td>=0?td:0;st.cday=st.day;st.planned=st.planned||{};if(Array.isArray(st.ch))st.ch={};
-const save=()=>{try{localStorage.setItem('cena_v1',JSON.stringify({v:st.v,p:st.p,lang:st.lang,ch:st.ch,done:st.done,planned:st.planned,tm:!!st.tm,tmd:st.tmd,tmm:st.tmm}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('cena_v1',JSON.stringify({v:st.v,p:st.p,lang:st.lang,ch:st.ch,done:st.done,planned:st.planned,tm:!!st.tm,tmd:st.tmd,tmm:st.tmm,bk:st.bk|0,bkq:st.bkq,bkc:st.bkc}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const has=i=>!!MENU[DAYS[i].iso];
 const chOf=i=>{let c=st.ch[DAYS[i].iso]|0;if(soft()&&(c===1||c===3))c=0;if(c===3&&has(i)&&!altC(i))c=0;return c};
@@ -721,7 +747,7 @@ function optBtns(i,cls){const t=tr();const ch=chOf(i);const L2=st.lang==='es'?0:
  h+=`<button class="${cls} dl" data-w="${i}" data-v="2" aria-pressed="${ch===2}" aria-label="${t.c}">${ICO}<span>${t.c}</span></button>`;
  return h}
 function renderSemana(){const t=tr();
- $('v-semana').innerHTML=`${WEEKEND?`<p class="note" style="margin:0 0 10px">${t.wkend}</p>`:''}<h2 class="vt">${t.semT}</h2><p class="note">${t.semSub}</p><ul class="plan">${DAYS.map((d,i)=>`<li class="pday${isPast(i)?' past':''}" style="--c:var(${d.c})"${isPast(i)?' inert':''}><header><span class="hl"><b>${d[st.lang]} <em>${d.d}</em></b>${isPast(i)?`<span class="pastl">${st.lang==='es'?'Ya pasó':'Ja ha passat'}</span>`:''}${tmCan(i)?`<label class="tmh"><input type="checkbox" data-tmd="${i}"${tmDay(i)?' checked':''}><span>${TMT[st.lang].hd}</span></label>`:''}</span><span class="hr"><span class="pick">${has(i)?['A','B','🛵','C'][chOf(i)]:offOf(i)||t.pend}</span></span></header><div class="in">${has(i)?`<div class="ctx2"><div><span class="lbl">${t.lunch}</span>${lunchTxt(i)}</div><div><span class="lbl">${t.sug}</span>${soft()?t.noneShort:schoolTxt(i)}</div></div><div class="opts">${optBtns(i,'opt')}</div>${tmDay(i)&&tmCan(i)?tmOpt(i):''}${tmTick(i)}`:`<p class="lun" style="margin:0">${offOf(i)?offP():t.pendP}</p>`}</div></li>`).join('')}</ul><a class="btn big linkbtn" style="justify-content:center" href="#super" id="gobuild">${t.build}</a>`}
+ $('v-semana').innerHTML=`${WEEKEND?`<p class="note" style="margin:0 0 10px">${t.wkend}</p>`:''}<h2 class="vt">${t.semT}</h2><p class="note">${t.semSub}</p><ul class="plan">${DAYS.map((d,i)=>`<li class="pday${isPast(i)?' past':''}" style="--c:var(${d.c})"${isPast(i)?' inert':''}><header><span class="hl"><b>${d[st.lang]} <em>${d.d}</em></b>${isPast(i)?`<span class="pastl">${st.lang==='es'?'Ya pasó':'Ja ha passat'}</span>`:''}${tmCan(i)?`<label class="tmh"><input type="checkbox" data-tmd="${i}"${tmDay(i)?' checked':''}><span>${TMT[st.lang].hd}</span></label>`:''}</span><span class="hr"><span class="pick">${has(i)?['A','B','🛵','C'][chOf(i)]:offOf(i)||t.pend}</span></span></header><div class="in">${bkRow(i)}${has(i)?`<div class="ctx2"><div><span class="lbl">${t.lunch}</span>${lunchTxt(i)}</div><div><span class="lbl">${t.sug}</span>${soft()?t.noneShort:schoolTxt(i)}</div></div><div class="opts">${optBtns(i,'opt')}</div>${tmDay(i)&&tmCan(i)?tmOpt(i):''}${tmTick(i)}`:`<p class="lun" style="margin:0">${offOf(i)?offP():t.pendP}</p>`}</div></li>`).join('')}</ul><a class="btn big linkbtn" style="justify-content:center" href="#super" id="gobuild">${t.build}</a>`}
 /* === THERMOMIX (Cookidoo): nombre + ingredientes, los pasos quedan en Cookidoo === */
 Object.assign(C,{
  tm_quesocrema:['queso crema','formatge cremós','lact','g',200,'tarrina','terrina'],
@@ -796,11 +822,103 @@ const tmOpt=i=>{const L=st.lang==='es'?0:1;const k=dishesFor(i,chOf(i)).find(k=>
 const tmTick=i=>false?`<label class="tmday"><input type="checkbox" data-tmd="${i}"${tmDay(i)?' checked':''}><span>${TMT[st.lang].day}</span></label>`:'';
 const tmURL=id=>'https://cookidoo.es/recipes/recipe/es-ES/'+id;
 
+/* === DESAYUNOS DEL COLE (tupper): fruta de temporada + algo para comer con la mano. Nada líquido. ===
+   BKF: fruta → [emoji, es, ca, meses (0=enero), cantidad por chico, unidad, segura]
+   BKS: acompañamiento → [emoji, es, ca, ingredientes por chico [[clave, cant]], seguro]
+   BKI: ingrediente → [es, ca, unidad, tamaño del paquete (0 = suelto), paquete es, paquete ca, alérgenos]
+   BKSUB: cambios por variante del menú (sin gluten, sin lactosa). Un acompañamiento que choca con BAN[variante] no se ofrece. */
+const BKF={
+ mandarina:['🍊','mandarinas','mandarines',[10,11,0,1,2],2,'u',1],
+ platano:['🍌','plátano','plàtan',[0,1,2,3,4,5,6,7,8,9,10,11],1,'u',1],
+ manzana:['🍎','manzana en gajos','poma a grills',[0,1,2,3,4,5,6,7,8,9,10,11],1,'u',1],
+ pera:['🍐','pera en gajos','pera a grills',[0,1,2,3,7,8,9,10,11],1,'u',0],
+ naranja:['🍊','naranja en gajos','taronja a grills',[10,11,0,1,2,3],1,'u',0],
+ kiwi:['🥝','kiwi pelado en dados','kiwi pelat a daus',[10,11,0,1,2,3],1,'u',0],
+ caqui:['🟠','caqui en gajos','caqui a grills',[9,10,11],1,'u',0],
+ fresas:['🍓','fresas','maduixes',[1,2,3,4],150,'g',0],
+ albaricoque:['🍑','albaricoques','albercocs',[4,5,6],2,'u',0],
+ melocoton:['🍑','melocotón o nectarina en gajos','préssec o nectarina a grills',[5,6,7,8],1,'u',0],
+ sandia:['🍉','sandía o melón en dados','síndria o meló a daus',[5,6,7,8],250,'g',0],
+ uvas:['🍇','uvas sin pepitas','raïm sense llavors',[7,8,9],150,'g',0]};
+const BKI={
+ bk_barra:['pan de barra','pa de barra','barra',0,'','',['gluten']],
+ bk_pansg:['panecillos sin gluten','panets sense gluten','u',4,'paquete','paquet',[]],
+ bk_molde:['pan de molde','pa de motlle','reb',20,'paquete','paquet',['gluten']],
+ bk_moldesg:['pan de molde sin gluten','pa de motlle sense gluten','reb',12,'paquete','paquet',[]],
+ bk_queso:['queso en lonchas','formatge a llesques','lon',10,'paquete','paquet',['leche','lactosa']],
+ bk_quesosl:['queso en lonchas sin lactosa','formatge a llesques sense lactosa','lon',10,'paquete','paquet',['leche']],
+ bk_pavo:['pavo en lonchas (fiambre)','gall dindi a llesques (embotit)','lon',10,'paquete','paquet',['carne']],
+ bk_tomate:['tomates maduros para untar','tomàquets madurs per sucar','u',0,'','',[]],
+ bk_galletas:['galletas de avena','galetes de civada','u',20,'paquete','paquet',['gluten','leche','lactosa','huevo']],
+ bk_galletassg:['galletas sin gluten','galetes sense gluten','u',16,'paquete','paquet',['leche','lactosa','huevo']],
+ bk_tortitas:['tortitas de maíz','coquetes de blat de moro','u',20,'paquete','paquet',[]],
+ bk_panleche:['pan de leche','pa de llet','u',8,'paquete','paquet',['gluten','leche','lactosa','huevo']],
+ bk_magdalena:['magdalenas','magdalenes','u',12,'paquete','paquet',['gluten','leche','lactosa','huevo']]};
+const BKS={
+ queso:['🧀','bocadillito de queso','entrepà petit de formatge',[['bk_barra',0.25],['bk_queso',2]],1],
+ pavo:['🥪','mini sándwich de pavo','mini sandvitx de gall dindi',[['bk_molde',2],['bk_pavo',2]],1],
+ tomate:['🍅','pan con tomate y aceite','pa amb tomàquet',[['bk_barra',0.25],['bk_tomate',0.5]],0],
+ galletas:['🍪','galletas de avena','galetes de civada',[['bk_galletas',4]],1],
+ tortitas:['🌽','tortitas de maíz','coquetes de blat de moro',[['bk_tortitas',3]],1],
+ panleche:['🥖','pan de leche','pa de llet',[['bk_panleche',1]],1],
+ magdalena:['🧁','una magdalena','una magdalena',[['bk_magdalena',1]],0]};
+const BKSUB={gluten:{bk_barra:'bk_pansg',bk_molde:'bk_moldesg',bk_galletas:'bk_galletassg'},lltraces:{bk_barra:'bk_pansg',bk_molde:'bk_moldesg',bk_galletas:'bk_galletassg'},lactosa:{bk_queso:'bk_quesosl'}};
+const BKT={es:{sel:'🍎 Tupper',no:'🍎 Sin tupper',kids:n=>'🍎 '+n+(n>1?' chicos':' chico'),lbl:'Desayuno · tupper',chg:'Cambiar',ok:'Listo',fr:'Fruta',sd:'Para acompañar',auto:'(la de la rotación)',
+  sum:n=>'Tuppers del cole · desayuno para '+n+(n>1?' chicos':' chico'),sec:'🍎 Para los tuppers del cole',adj:'Ajustar',line:(n)=>'🍎 Tuppers del cole para '+n+(n>1?' chicos':' chico')+'. ',
+  qT:'Desayunos para el cole',qI:'Fruta de temporada y algo para comer con la mano, nada líquido. Tres cositas y listo (lo podés cambiar cuando quieras):',
+  q1:'Restricciones',q1b:v=>'Salen del menú que elegiste arriba: <b>'+v+'</b>.',q2:'¿Qué fruta NO come? Tocá las que no.',q3h:'¿Es complicado para comer?',q3:'Es de comer poco o le cuesta probar cosas nuevas',q3b:'Solo opciones seguras: plátano, manzana, mandarina, bocadillito, galletas…',save:'Guardar',
+  none:'Con estas restricciones no hay opciones: probá con menos frutas tachadas.',pk:(n,p)=>n+' '+p+(n>1?'s':''),u:'u.',barra:n=>n+(n>1?' barras':' barra'),noL:'Nada líquido 💧🚫'},
+ ca:{sel:'🍎 Carmanyola',no:'🍎 Sense carmanyola',kids:n=>'🍎 '+n+(n>1?' nens':' nen'),lbl:'Esmorzar · carmanyola',chg:'Canviar',ok:'Fet',fr:'Fruita',sd:'Per acompanyar',auto:'(la de la rotació)',
+  sum:n=>'Carmanyoles de l’escola · esmorzar per a '+n+(n>1?' nens':' nen'),sec:'🍎 Per a les carmanyoles de l’escola',adj:'Ajustar',line:(n)=>'🍎 Carmanyoles de l’escola per a '+n+(n>1?' nens':' nen')+'. ',
+  qT:'Esmorzars per a l’escola',qI:'Fruita de temporada i alguna cosa per menjar amb la mà, res líquid. Tres coses i fet (ho pots canviar quan vulguis):',
+  q1:'Restriccions',q1b:v=>'Surten del menú que has triat a dalt: <b>'+v+'</b>.',q2:'Quina fruita NO menja? Toca les que no.',q3h:'És complicat per menjar?',q3:'Menja poc o li costa provar coses noves',q3b:'Només opcions segures: plàtan, poma, mandarina, entrepà petit, galetes…',save:'Desa',
+  none:'Amb aquestes restriccions no hi ha opcions: prova amb menys fruites ratllades.',pk:(n,p)=>n+' '+p+(n>1?(p==='paquet'?'s':'s'):''),u:'u.',barra:n=>n+(n>1?' barres':' barra'),noL:'Res líquid 💧🚫'}};
+const bkT=()=>BKT[st.lang];const bkL=()=>st.lang==='es'?1:2;
+const bkOn=()=>(st.bk|0)>0;
+const bkPref=()=>st.bkq||{no:[],easy:false};
+const bkDay=i=>bkOn()&&!offOf(i);
+const bkSub=k=>{const s=BKSUB[st.v];return s&&s[k]?s[k]:k};
+const bkSideOK=s=>{const ban=BAN[st.v]||[];return BKS[s][3].every(x=>BKI[bkSub(x[0])][6].every(a=>!ban.includes(a)))};
+const bkFruits=i=>{const p=bkPref();const m=DAYS[i].m;const easy=p.easy||soft();return Object.keys(BKF).filter(k=>BKF[k][3].includes(m)&&!(p.no||[]).includes(k)&&(!easy||BKF[k][6]))};
+const bkSides=()=>{const p=bkPref();const easy=p.easy||soft();return Object.keys(BKS).filter(s=>bkSideOK(s)&&(!easy||BKS[s][4]))};
+const BKWK=Math.round(MONDAY.getTime()/(7*864e5));
+const bkOf=i=>{if(!bkDay(i))return null;const F=bkFruits(i),S=bkSides();const o=(st.bkc||{})[DAYS[i].iso]||{};
+ const f=o.f&&F.includes(o.f)?o.f:F.length?F[(BKWK*5+i)%F.length]:null;const s=o.s&&S.includes(o.s)?o.s:S.length?S[(BKWK*2+i)%S.length]:null;return f||s?{f,s}:null};
+const bkName=b=>{const L=bkL();const x=[];if(b.f)x.push(BKF[b.f][L]);if(b.s)x.push(BKS[b.s][L]);const t=x.join(' + ');return t.charAt(0).toUpperCase()+t.slice(1)};
+const bkEmo=b=>b.f?BKF[b.f][0]:BKS[b.s][0];
+function bkRow(i){const b=bkOf(i);const T=bkT();if(!b)return '';const open=st.bkopen===DAYS[i].iso;const L=bkL();
+ let h=`<div class="bkf"><span class="bke" aria-hidden="true">${bkEmo(b)}</span><span class="bkx"><small>${T.lbl}</small>${bkName(b)}</span><button class="bkb" data-bko="${i}" aria-expanded="${open}">${open?T.ok:T.chg}</button></div>`;
+ if(open){const o=(st.bkc||{})[DAYS[i].iso]||{};
+  h+=`<div class="bkp"><label><span>${T.fr}</span><select data-bkf="${i}">${bkFruits(i).map(k=>`<option value="${k}"${k===b.f?' selected':''}>${BKF[k][0]} ${BKF[k][L].charAt(0).toUpperCase()+BKF[k][L].slice(1)}</option>`).join('')}</select></label><label><span>${T.sd}</span><select data-bks="${i}">${bkSides().map(k=>`<option value="${k}"${k===b.s?' selected':''}>${BKS[k][0]} ${BKS[k][L].charAt(0).toUpperCase()+BKS[k][L].slice(1)}</option>`).join('')}</select></label></div>`}
+ return h}
+function bkShop(){const tot={};if(!bkOn())return tot;const n=st.bk|0;DAYS.forEach((d,i)=>{if(isPast(i))return;const b=bkOf(i);if(!b)return;
+ if(b.f){const k='bkf_'+b.f;tot[k]=(tot[k]||0)+BKF[b.f][4]*n}
+ if(b.s)BKS[b.s][3].forEach(x=>{const k=bkSub(x[0]);tot[k]=(tot[k]||0)+x[1]*n})});return tot}
+const bkNm=k=>{const L=st.lang==='es'?0:1;if(k.startsWith('bkf_')){const f=BKF[k.slice(4)];const n=f[L+1].replace(/ (en gajos|pelado en dados|en dados|a grills|pelat a daus|a daus|sin pepitas|sense llavors)$/,'');return n.charAt(0).toUpperCase()+n.slice(1)}const n=BKI[k][L];return n.charAt(0).toUpperCase()+n.slice(1)};
+const bkQty=(k,q)=>{const T=bkT();if(k.startsWith('bkf_')){const f=BKF[k.slice(4)];return f[5]==='g'?fmt(Math.max(50,Math.round(q/50)*50),'g'):Math.ceil(q)+' '+T.u}
+ const c=BKI[k];if(c[2]==='barra')return T.barra(Math.ceil(q));if(c[3]>0){const p=Math.ceil(q/c[3]);return T.pk(p,c[st.lang==='es'?4:5])}return Math.ceil(q)+' '+T.u};
+const bkKeys=tot=>Object.keys(tot).sort((a,b)=>b.startsWith('bkf_')-a.startsWith('bkf_'));
+const BKTIP={bk_barra:['comprala el día o congelala en trozos','compra-la el mateix dia o congela-la a trossos']};
+function bkShopHTML(){const tot=bkShop();const ks=bkKeys(tot);if(!ks.length)return '';return `<h3>${bkT().sec}</h3>`+ks.map(k=>{const on=!!st.done[k];return `<label class="${on?'done':''}"><input type="checkbox" data-k="${k}"${on?' checked':''}><span>${bkNm(k)}${BKTIP[k]?`<span class="tip">💡 ${BKTIP[k][st.lang==='es'?0:1]}</span>`:''}</span><span class="q">${bkQty(k,tot[k])}</span></label>`}).join('')}
+function bkListLines(){const tot=bkShop();const ks=bkKeys(tot);if(!ks.length)return [];return [bkT().sec].concat(ks.map(k=>'☐ '+bkNm(k)+' – '+bkQty(k,tot[k])),[''])}
+function bkCtrl(){const T=bkT();const el=$('bkn');if(!el)return;el.innerHTML=[0,1,2,3,4].map(n=>`<option value="${n}"${(st.bk|0)===n?' selected':''}>${n?T.kids(n):T.no}</option>`).join('');$('t-bk').textContent=T.sel;const a=$('bkadj');a.hidden=!bkOn();a.textContent=T.adj}
+function bkAsk(){const T=bkT();const p=bkPref();const L=bkL();const m=DAYS[0].m;const fr=Object.keys(BKF).sort((a,b)=>(BKF[b][3].includes(m))-(BKF[a][3].includes(m)));
+ $('bkq-t').textContent=T.qT;
+ $('bkq-b').innerHTML=`<p>${T.qI}</p><h3>1. ${T.q1}</h3><p class="bkq-n">${T.q1b(vr()[st.lang==='es'?2:1])} ${T.noL}</p><h3>2. ${T.q2}</h3><div class="bkchips">${fr.map(k=>`<label class="bkchip"><input type="checkbox" name="bkno" value="${k}"${(p.no||[]).includes(k)?' checked':''}><span>${BKF[k][0]} ${BKF[k][L].replace(/ (en gajos|pelado en dados|en dados|a grills|pelat a daus|a daus|sin pepitas|sense llavors)$/,'')}</span></label>`).join('')}</div><h3>3. ${T.q3h}</h3><label class="bkeasy"><input type="checkbox" id="bkeasy"${p.easy?' checked':''}><span><b>${T.q3}</b><small>${T.q3b}</small></span></label><button class="btn big" id="bkq-ok">${T.save}</button>`;
+ const d=$('bkq');try{d.showModal()}catch(e){d.setAttribute('open','')}}
+function bkSave(){st.bkq={no:[...document.querySelectorAll('input[name=bkno]:checked')].map(x=>x.value),easy:$('bkeasy').checked};const d=$('bkq');d.close?d.close():d.removeAttribute('open');render()}
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(e.target.id==='bkq'){e.target.close();return}if(!el)return;
+ if(el.dataset.bko!==undefined){const k=DAYS[+el.dataset.bko].iso;st.bkopen=st.bkopen===k?null:k;render()}
+ else if(el.id==='bkq-ok'){bkSave()}else if(el.id==='bkq-x'){const d=$('bkq');d.close?d.close():d.removeAttribute('open')}else if(el.id==='bkadj'){bkAsk()}});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='bkn'){st.bk=+el.value;render();if(st.bk&&!st.bkq)bkAsk()}
+ else if(el.dataset.bkf!==undefined||el.dataset.bks!==undefined){const i=+(el.dataset.bkf??el.dataset.bks);const k=DAYS[i].iso;st.bkc=st.bkc||{};const cur=bkOf(i);st.bkc[k]=Object.assign({f:cur.f,s:cur.s},el.dataset.bkf!==undefined?{f:el.value}:{s:el.value});render()}});
+/* === fin desayunos === */
 function shopData(){const tot={};DAYS.forEach((d,i)=>{if(isPast(i))return;dishesFor(i,chOf(i)).forEach(k=>{const tx=tmOf(k,i);if(tx)tx.i.forEach(x=>{tot[x[0]]=(tot[x[0]]||0)+x[1]*st.p/tx.sv});else D[k].i.forEach(x=>{const kk=sub(x[0]);tot[kk]=(tot[kk]||0)+x[1]*st.p/4})})});return tot}
 function renderSuper(){const t=tr();$('supsub').textContent=t.supSub.replace('{n}',st.p);
- $('shopsum').innerHTML=DAYS.map((d,i)=>{const ds=dishesFor(i,chOf(i));return `<li style="--c:var(${d.c})"${isPast(i)?' class="past"':''}><span class="dot"></span><span><b>${d[st.lang].slice(0,3)} ${d.d}</b> · ${isPast(i)?(st.lang==='es'?'ya pasó, no suma a la lista':'ja ha passat, no compta a la llista'):!has(i)?(offOf(i)||t.pend):ds.length?dn(ds)+(tmDay(i)&&ds.some(k=>TMX[k])?' · 🥣 Thermomix':''):'Delivery 🛵'}</span></li>`}).join('');
+ $('shopsum').innerHTML=DAYS.map((d,i)=>{const ds=dishesFor(i,chOf(i));return `<li style="--c:var(${d.c})"${isPast(i)?' class="past"':''}><span class="dot"></span><span><b>${d[st.lang].slice(0,3)} ${d.d}</b> · ${isPast(i)?(st.lang==='es'?'ya pasó, no suma a la lista':'ja ha passat, no compta a la llista'):!has(i)?(offOf(i)||t.pend):ds.length?dn(ds)+(tmDay(i)&&ds.some(k=>TMX[k])?' · 🥣 Thermomix':''):'Delivery 🛵'}</span></li>`}).join('')+(bkOn()&&Object.keys(bkShop()).length?`<li style="--c:#e8a33d"><span class="dot"></span><span><b>🍎</b> ${bkT().sum(st.bk)}</span></li>`:'');
  const tot=shopData();const secs={};Object.keys(tot).forEach(k=>{(secs[C[k][2]]=secs[C[k][2]]||[]).push(k)});
- $('shop').innerHTML=['cong','verd','carne','lact','desp'].filter(x=>secs[x]).map(x=>`<h3>${SEC[x][st.lang]}</h3>`+secs[x].map(k=>{const c=C[k];const q=round(tot[k],c[3]);const on=!!st.done[k];const tp=TIP[k]?TIP[k][st.lang==='es'?0:1]:'';return `<label class="${on?'done':''}"><input type="checkbox" data-k="${k}"${on?' checked':''}><span>${nm(k).charAt(0).toUpperCase()+nm(k).slice(1)}${tp?`<span class="tip">💡 ${tp}</span>`:''}</span><span class="q">${qty(k,q)}</span></label>`}).join('')).join('')||`<p class="note">${t.empty}</p>`;
+ $('shop').innerHTML=['cong','verd','carne','lact','desp'].filter(x=>secs[x]).map(x=>`<h3>${SEC[x][st.lang]}</h3>`+secs[x].map(k=>{const c=C[k];const q=round(tot[k],c[3]);const on=!!st.done[k];const tp=TIP[k]?TIP[k][st.lang==='es'?0:1]:'';return `<label class="${on?'done':''}"><input type="checkbox" data-k="${k}"${on?' checked':''}><span>${nm(k).charAt(0).toUpperCase()+nm(k).slice(1)}${tp?`<span class="tip">💡 ${tp}</span>`:''}</span><span class="q">${qty(k,q)}</span></label>`}).join('')).join('')+bkShopHTML()||`<p class="note">${t.empty}</p>`;
  $('pantry').textContent=t.pantry+PANTRY[st.lang]}
 
 const TMT={es:{tg:'🥣 Tengo Thermomix',hd:'Con Thermomix',day:'🥣 Este día, con Thermomix (receta de Cookidoo)',tag:'🥣 Va con Thermomix: la lista del súper es para la receta de Cookidoo.',only:' (solo menú General)',in:'En tu Thermomix: buscá',inC:'en Cookidoo.',open:'Abrir en Cookidoo',nt:'Ingredientes de esa receta para {p} (en Cookidoo viene para {s}). Los pasos te los da tu Thermomix.',pan:'+ lo básico de la despensa (aceite, sal, ajo…)',no:'Este plato no tiene versión Thermomix: va la receta de siempre.'},
@@ -821,8 +939,8 @@ function renderCocinar(){const t=tr();if(isPast(st.cday)){st.cday=DAYS.findIndex
 function view(){const h=location.hash.slice(1);const v=['semana','super','cocinar'].includes(h)?h:defView();['semana','super','cocinar'].forEach(x=>{$('v-'+x).hidden=x!==v;$('tab-'+x).setAttribute('aria-selected',x===v)})}
 function defView(){return 'semana'}
 window.addEventListener('hashchange',()=>{if(location.hash==='#super'){st.planned[DAYS[0].iso]=true;save()}view();window.scrollTo(0,0)});
-function render(){renderTop();renderTM();renderInst();renderSemana();renderSuper();renderCocinar();view();save()}
-function listText(){const t=tr();const tot=shopData();const lines=['🛒 '+t.list+' · Cena',''];['cong','verd','carne','lact','desp'].forEach(x=>{const ks=Object.keys(tot).filter(k=>C[k][2]===x);if(!ks.length)return;lines.push(SEC[x][st.lang]);ks.forEach(k=>{const c=C[k];lines.push('☐ '+nm(k)+' – '+qty(k,round(tot[k],c[3])))});lines.push('')});lines.push(t.pantry+PANTRY[st.lang]);return lines.join('\n')}
+function render(){renderTop();renderTM();bkCtrl();renderInst();renderSemana();renderSuper();renderCocinar();view();save()}
+function listText(){const t=tr();const tot=shopData();const lines=['🛒 '+t.list+' · Cena',''];['cong','verd','carne','lact','desp'].forEach(x=>{const ks=Object.keys(tot).filter(k=>C[k][2]===x);if(!ks.length)return;lines.push(SEC[x][st.lang]);ks.forEach(k=>{const c=C[k];lines.push('☐ '+nm(k)+' – '+qty(k,round(tot[k],c[3])))});lines.push('')});lines.push(...bkListLines());lines.push(t.pantry+PANTRY[st.lang]);return lines.join('\n')}
 document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;
  if(el.dataset.w!==undefined){st.ch[DAYS[+el.dataset.w].iso]=+el.dataset.v;if(el.closest('#v-cocinar'))st.showChg=false;render();return}
  if(el.dataset.cd!==undefined){st.cday=+el.dataset.cd;st.showChg=false;render();return}
@@ -869,7 +987,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');
  else if(el.id==='help-x'){$('help').close?$('help').close():$('help').removeAttribute('open')}
  else if(el.id==='inst-now'&&bip){bip.prompt();bip.userChoice.finally(()=>{bip=null;renderInst()})}});
 render();
-const APPV='2026-12-01-41';const LOADDAY=iso(new Date());
+const APPV='2026-12-04-42';const LOADDAY=iso(new Date());
 const checkUpdate=()=>{if(iso(new Date())!==LOADDAY){location.reload();return}try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==APPV)location.reload()}).catch(()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 window.addEventListener('pageshow',e=>{if(e.persisted)checkUpdate()});
