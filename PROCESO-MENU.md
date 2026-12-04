@@ -25,3 +25,7 @@ Cada vez que llega el PDF del menú de L'Olivera (Paidos), se hace todo de una v
    Correr `node check-porciones.js`, que tiene que dar ✅ antes de publicar.
 6. **Probar** cada día con A, B, C y Thermomix, en todas las variantes y en las tres pestañas.
 7. **Subir la versión**: incrementar `APPV` y `version.json`.
+
+## Desayunos del cole (tupper)
+
+No hace falta cargarlos cada mes: la fruta sale sola por temporada (`BKF`, meses) y los acompañamientos (`BKS`) se filtran por la variante del menú. Los días sin cole se toman del mapa `OFF`, así que alcanza con mantenerlo al día. Regla: nada líquido y nada con frutos secos.
