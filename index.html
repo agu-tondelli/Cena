@@ -867,16 +867,16 @@ const BKT={es:{sel:'🍎 Tupper',no:'🍎 Sin tupper',kids:n=>'🍎 '+n+(n>1?' c
   sum:n=>'Tuppers del cole · desayuno para '+n+(n>1?' chicos':' chico'),sec:'🍎 Para los tuppers del cole',adj:'Ajustar',line:(n)=>'🍎 Tuppers del cole para '+n+(n>1?' chicos':' chico')+'. ',
   qT:'Desayunos para el cole',qI:'Fruta de temporada y algo para comer con la mano, nada líquido. Tres cositas y listo (lo podés cambiar cuando quieras):',
   q1:'Restricciones',q1b:v=>'Salen del menú que elegiste arriba: <b>'+v+'</b>.',q2:'¿Qué fruta NO come? Tocá las que no.',q3h:'¿Es complicado para comer?',q3:'Es de comer poco o le cuesta probar cosas nuevas',q3b:'Solo opciones seguras: plátano, manzana, mandarina, bocadillito, galletas…',save:'Guardar',
-  none:'Con estas restricciones no hay opciones: probá con menos frutas tachadas.',pk:(n,p)=>n+' '+p+(n>1?'s':''),u:'u.',barra:n=>n+(n>1?' barras':' barra'),noL:'Nada líquido 💧🚫'},
+  none:'Con estas restricciones no hay opciones: probá con menos frutas tachadas.',pk:(n,p)=>n+' '+p+(n>1?'s':''),u:'u.',barra:n=>n+(n>1?' barras':' barra'),noL:'Nada líquido.'},
  ca:{sel:'🍎 Carmanyola',no:'🍎 Sense carmanyola',kids:n=>'🍎 '+n+(n>1?' nens':' nen'),lbl:'Esmorzar · carmanyola',chg:'Canviar',ok:'Fet',fr:'Fruita',sd:'Per acompanyar',auto:'(la de la rotació)',
   sum:n=>'Carmanyoles de l’escola · esmorzar per a '+n+(n>1?' nens':' nen'),sec:'🍎 Per a les carmanyoles de l’escola',adj:'Ajustar',line:(n)=>'🍎 Carmanyoles de l’escola per a '+n+(n>1?' nens':' nen')+'. ',
   qT:'Esmorzars per a l’escola',qI:'Fruita de temporada i alguna cosa per menjar amb la mà, res líquid. Tres coses i fet (ho pots canviar quan vulguis):',
   q1:'Restriccions',q1b:v=>'Surten del menú que has triat a dalt: <b>'+v+'</b>.',q2:'Quina fruita NO menja? Toca les que no.',q3h:'És complicat per menjar?',q3:'Menja poc o li costa provar coses noves',q3b:'Només opcions segures: plàtan, poma, mandarina, entrepà petit, galetes…',save:'Desa',
-  none:'Amb aquestes restriccions no hi ha opcions: prova amb menys fruites ratllades.',pk:(n,p)=>n+' '+p+(n>1?(p==='paquet'?'s':'s'):''),u:'u.',barra:n=>n+(n>1?' barres':' barra'),noL:'Res líquid 💧🚫'}};
+  none:'Amb aquestes restriccions no hi ha opcions: prova amb menys fruites ratllades.',pk:(n,p)=>n+' '+p+(n>1?(p==='paquet'?'s':'s'):''),u:'u.',barra:n=>n+(n>1?' barres':' barra'),noL:'Res líquid.'}};
 const bkT=()=>BKT[st.lang];const bkL=()=>st.lang==='es'?1:2;
 const bkOn=()=>(st.bk|0)>0;
 const bkPref=()=>st.bkq||{no:[],easy:false};
-const bkDay=i=>bkOn()&&!offOf(i);
+const bkDay=i=>bkOn()&&has(i)&&!offOf(i);
 const bkSub=k=>{const s=BKSUB[st.v];return s&&s[k]?s[k]:k};
 const bkSideOK=s=>{const ban=BAN[st.v]||[];return BKS[s][3].every(x=>BKI[bkSub(x[0])][6].every(a=>!ban.includes(a)))};
 const bkFruits=i=>{const p=bkPref();const m=DAYS[i].m;const easy=p.easy||soft();return Object.keys(BKF).filter(k=>BKF[k][3].includes(m)&&!(p.no||[]).includes(k)&&(!easy||BKF[k][6]))};
@@ -987,7 +987,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');
  else if(el.id==='help-x'){$('help').close?$('help').close():$('help').removeAttribute('open')}
  else if(el.id==='inst-now'&&bip){bip.prompt();bip.userChoice.finally(()=>{bip=null;renderInst()})}});
 render();
-const APPV='2026-12-04-42';const LOADDAY=iso(new Date());
+const APPV='2026-12-04-43';const LOADDAY=iso(new Date());
 const checkUpdate=()=>{if(iso(new Date())!==LOADDAY){location.reload();return}try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==APPV)location.reload()}).catch(()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 window.addEventListener('pageshow',e=>{if(e.persisted)checkUpdate()});
